@@ -1,0 +1,194 @@
+name: Reusable Notify Releases & Root Changelogs
+
+on:
+  workflow_call:
+    inputs:
+      notifications-base-url:
+        description: Base URL of tupynambalucas-communications-notifications Edge Worker
+        type: string
+        required: false
+        default: https://notify.tupynambalucas.dev
+      default-branch:
+        description: Default trunk branch name for CHANGELOG.md blob links
+        type: string
+        required: false
+        default: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notify-release-changelog-${{ github.repository }}-${{ github.event_name }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  notify-release:
+    name: Notify Discord #releases on Published GitHub Release
+    if: ${{ github.event_name == 'release' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout Repository Metadata
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Dispatch Release Notification to Edge Worker
+        env:
+          NOTIFICATIONS_API_KEY: ${{ secrets.NOTIFICATIONS_API_KEY }}
+          NOTIFICATIONS_BASE_URL: ${{ inputs.notifications-base-url }}
+          REPO_NAME: ${{ github.repository }}
+          TAG_NAME: ${{ github.event.release.tag_name }}
+          RELEASE_NAME: ${{ github.event.release.name }}
+          RELEASE_URL: ${{ github.event.release.html_url }}
+          RELEASE_BODY: ${{ github.event.release.body }}
+          RELEASE_AUTHOR: ${{ github.event.release.author.login }}
+        run: |
+          if [ -z "${NOTIFICATIONS_API_KEY}" ]; then
+            echo "NOTIFICATIONS_API_KEY secret is not configured; skipping release notification."
+            exit 0
+          fi
+
+          node -e '
+            const fs = require("node:fs");
+            const repo = process.env.REPO_NAME;
+            const tag = process.env.TAG_NAME || "unknown";
+            const releaseName = process.env.RELEASE_NAME || tag;
+            const url = process.env.RELEASE_URL || `https://github.com/${repo}/releases/tag/${tag}`;
+            const author = process.env.RELEASE_AUTHOR || "automation";
+            const generator = fs.existsSync("release-please-config.json")
+              ? "release-please"
+              : fs.existsSync("cliff.toml")
+                ? "git-cliff"
+                : "github-release";
+            const rawBody = (process.env.RELEASE_BODY || "").replace(/\r\n/g, "\n").trim();
+            const excerpt = rawBody
+              ? rawBody.split("\n").filter((l) => l.trim()).slice(0, 8).join("\n").slice(0, 900)
+              : `Release ${tag} published for ${repo}.`;
+
+            const payload = {
+              channel: "releases",
+              severity: "success",
+              title: `${repo} ${releaseName}`,
+              summary: excerpt,
+              source: generator,
+              details: {
+                Repository: repo,
+                Version: tag,
+                Generator: generator,
+                "Published By": author,
+              },
+              actionUrl: url,
+              sendDiscord: true,
+              sendEmail: false,
+            };
+
+            (async () => {
+              const res = await fetch(`${process.env.NOTIFICATIONS_BASE_URL}/api/notify`, {
+                method: "POST",
+                headers: {
+                  Authorization: `Bearer ${process.env.NOTIFICATIONS_API_KEY}`,
+                  "Content-Type": "application/json",
+                  "User-Agent": "tupynambalucas-dev-ci/1.0",
+                },
+                body: JSON.stringify(payload),
+              });
+              const text = await res.text();
+              if (!res.ok) {
+                console.error(`Notifications Worker returned HTTP ${res.status}: ${text}`);
+                process.exit(1);
+              }
+              console.log(`Dispatched #releases notification (HTTP ${res.status}): ${text}`);
+            })();
+          '
+
+  notify-changelog:
+    name: Notify Discord #changelogs on Root CHANGELOG.md Update
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout Latest Commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 2
+
+      - name: Dispatch Root Changelog Notification to Edge Worker
+        env:
+          NOTIFICATIONS_API_KEY: ${{ secrets.NOTIFICATIONS_API_KEY }}
+          NOTIFICATIONS_BASE_URL: ${{ inputs.notifications-base-url }}
+          REPO_NAME: ${{ github.repository }}
+          DEFAULT_BRANCH: ${{ inputs.default-branch }}
+          COMMIT_SHA: ${{ github.sha }}
+          COMMIT_URL: ${{ github.event.head_commit.url }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          COMMIT_AUTHOR: ${{ github.event.head_commit.author.name }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          if [ -z "${NOTIFICATIONS_API_KEY}" ]; then
+            echo "NOTIFICATIONS_API_KEY secret is not configured; skipping changelog notification."
+            exit 0
+          fi
+
+          if [ ! -f "CHANGELOG.md" ]; then
+            echo "Root CHANGELOG.md not present; skipping."
+            exit 0
+          fi
+
+          node -e '
+            const fs = require("node:fs");
+            const repo = process.env.REPO_NAME;
+            const branch = process.env.DEFAULT_BRANCH || "main";
+            const shaShort = (process.env.COMMIT_SHA || "").slice(0, 7);
+            const commitMsg = (process.env.COMMIT_MESSAGE || "").split("\n")[0] || "Update CHANGELOG.md";
+            const actor = process.env.ACTOR || process.env.COMMIT_AUTHOR || "automation";
+            const lower = `${commitMsg} ${actor}`.toLowerCase();
+
+            let generator = "maintainer";
+            if (lower.includes("release-please") || (lower.includes("chore(main): release") && fs.existsSync("release-please-config.json"))) {
+              generator = "release-please";
+            } else if (lower.includes("cliff") || fs.existsSync("cliff.toml")) {
+              generator = "git-cliff";
+            } else if (fs.existsSync("release-please-config.json")) {
+              generator = "release-please";
+            }
+
+            const raw = fs.readFileSync("CHANGELOG.md", "utf8").replace(/\r\n/g, "\n");
+            const headingMatch = raw.match(/^##\s+(.+)$/m);
+            const latestSection = headingMatch ? headingMatch[1].replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").trim() : "Updated";
+            const changelogUrl = `https://github.com/${repo}/blob/${branch}/CHANGELOG.md`;
+
+            const payload = {
+              channel: "changelogs",
+              severity: "info",
+              title: `Root CHANGELOG.md Updated — ${repo}`,
+              summary: `Root \`CHANGELOG.md\` in **${repo}** was updated via **${generator}** (${commitMsg}).`,
+              source: generator,
+              details: {
+                Repository: repo,
+                "Root File": "CHANGELOG.md",
+                Generator: generator,
+                "Latest Section": latestSection.slice(0, 120),
+                Commit: shaShort ? `[\`${shaShort}\`](${process.env.COMMIT_URL || changelogUrl})` : "main",
+              },
+              actionUrl: changelogUrl,
+              sendDiscord: true,
+              sendEmail: false,
+            };
+
+            (async () => {
+              const res = await fetch(`${process.env.NOTIFICATIONS_BASE_URL}/api/notify`, {
+                method: "POST",
+                headers: {
+                  Authorization: `Bearer ${process.env.NOTIFICATIONS_API_KEY}`,
+                  "Content-Type": "application/json",
+                  "User-Agent": "tupynambalucas-dev-ci/1.0",
+                },
+                body: JSON.stringify(payload),
+              });
+              const text = await res.text();
+              if (!res.ok) {
+                console.error(`Notifications Worker returned HTTP ${res.status}: ${text}`);
+                process.exit(1);
+              }
+              console.log(`Dispatched #changelogs notification (HTTP ${res.status}): ${text}`);
+            })();
+          '
