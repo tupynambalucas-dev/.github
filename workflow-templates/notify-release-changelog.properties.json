@@ -1,0 +1,5 @@
+{
+  "name": "Notify Discord Releases & Root Changelogs",
+  "description": "Dispatches published GitHub Releases to #releases and root CHANGELOG.md updates (git-cliff / release-please) to #changelogs via tupynambalucas-communications-notifications.",
+  "categories": ["Automation", "Continuous integration"]
+}
