@@ -1,3 +1,6 @@
 # Code Ownership for tupynambalucas-dev/.github
+* @tupynambalucas-dev/core-maintainers
 
-* @tupynambalucas
+# Organization workflows and templates
+/.github/ @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects
+/workflow-templates/ @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects
