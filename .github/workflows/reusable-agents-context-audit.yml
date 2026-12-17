@@ -1,0 +1,48 @@
+name: Reusable AGENTS.md Context Audit
+
+on:
+  workflow_call:
+    inputs:
+      strict:
+        description: Fail CI on medium-severity findings in addition to high-severity findings (D-05)
+        type: boolean
+        required: false
+        default: false
+      agent-mesh-ref:
+        description: Ref of tupynambalucas-dev/agent-mesh providing audit-agents.cjs
+        type: string
+        required: false
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  audit-agents:
+    name: Audit AGENTS.md Context Routers
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout Target Repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Checkout Agent Mesh Auditor
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: tupynambalucas-dev/agent-mesh
+          ref: ${{ inputs.agent-mesh-ref }}
+          path: .ci-agent-mesh
+          sparse-checkout: |
+            plugins/packages
+          sparse-checkout-cone-mode: true
+
+      - name: Run Deterministic AGENTS.md Auditor
+        shell: bash
+        env:
+          STRICT_MODE: ${{ inputs.strict }}
+        run: |
+          ARGS="--repo . --skills-root .ci-agent-mesh/plugins/packages"
+          if [ "$STRICT_MODE" = "true" ]; then
+            ARGS="$ARGS --strict"
+          fi
+          node .ci-agent-mesh/plugins/packages/atelier/skills/router-architect/scripts/audit-agents.cjs $ARGS
