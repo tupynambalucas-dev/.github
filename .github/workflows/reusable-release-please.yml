@@ -71,6 +71,11 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           TARGET_BRANCH: release-please--branches--${{ inputs.default-branch }}--release-notes
         run: |
+          pending_count=$(gh pr list --repo "${GITHUB_REPOSITORY}" --state all --label "autorelease: pending" --json number --jq 'length')
+          if [ "${pending_count}" != "0" ]; then
+            echo "Skipping cleanup of '${TARGET_BRANCH}': ${pending_count} PR(s) still carry 'autorelease: pending'."
+            exit 0
+          fi
           status=$(curl -sS -o /dev/null -w "%{http_code}" -X DELETE \
             -H "Authorization: Bearer ${GH_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
