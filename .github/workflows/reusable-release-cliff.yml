@@ -40,6 +40,9 @@ jobs:
         with:
           config: ${{ inputs.config-file }}
           args: --latest --strip header --output release-notes.md
+        env:
+          GITHUB_REPO: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish or Update GitHub Release
         env:

@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - $default-branch
+  workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
   pull-requests: write
 
 jobs:
