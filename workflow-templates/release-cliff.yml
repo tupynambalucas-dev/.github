@@ -3,7 +3,8 @@ name: release-cliff
 on:
   push:
     tags:
-      - "v*.*.*"
+      - "v*"
+  workflow_dispatch:
 
 permissions:
   contents: write
