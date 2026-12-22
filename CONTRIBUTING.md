@@ -74,10 +74,10 @@ Commit messages and Pull Request titles MUST conform strictly to the [Convention
 - **Header length**: Aim for `<= 72` characters for optimal Git log readability; headers MUST NOT exceed `100` characters (enforced by `@commitlint/config-conventional`).
 - **Breaking changes**: Append `!` before `:` (e.g., `feat(api)!: remove legacy v1 transport`) and/or include a `BREAKING CHANGE: <explanation>` footer.
 
-### 4. Versioning and Package Releases (Changesets)
+### 4. Versioning and Package Releases (Release Please & git-cliff)
 
-- **Published Package Monorepos (`tupynambalucas-dev/agent-mesh`)**: Pull Requests introducing user-facing or API changes to `@tupynambalucas-dev/mcp-*` or `@tupynambalucas-dev/plugin-*` packages MUST include a changeset file generated via `pnpm changeset` (`baseBranch: "main"`).
-- **Application, Infrastructure & Portal Repositories (`platform`, `docs`, `.github`, `org`)**: Deploy continuously from `main` without synthetic Changesets files.
+- **Multi-Workspace Monorepos (`agent-mesh`, `platform`, `elo-organico`, `tupijara`)**: Automated via **Google Release Please (Manifest Mode)** (`release-please-config.json` + `.release-please-manifest.json` + `reusable-release-please.yml`). Version bumps and changelogs are derived strictly from Conventional Commits on `main`.
+- **Single-Changelog Repositories (`.github`, `.github-private`, `org`, `docs`, `ecosystem`, `foundation`, `omnichannel`, `tessel`)**: Automated via **`git-cliff`** (`cliff.toml` + `reusable-release-cliff.yml`) triggered by SSH-signed annotated tags (`vX.Y.Z`).
 
 ### 5. Multi-Repository Orchestration (`org`)
 
