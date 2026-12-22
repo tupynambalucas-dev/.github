@@ -25,8 +25,14 @@ on:
         default: true
     outputs:
       release_created:
-        description: Whether any release was created during this run
+        description: Whether the root package release was created during this run
         value: ${{ jobs.release-please.outputs.release_created }}
+      releases_created:
+        description: Whether any package release was created during this run
+        value: ${{ jobs.release-please.outputs.releases_created }}
+      paths_released:
+        description: JSON array of workspace paths released during this run
+        value: ${{ jobs.release-please.outputs.paths_released }}
       tag_name:
         description: Primary tag name created by Release Please
         value: ${{ jobs.release-please.outputs.tag_name }}
@@ -45,9 +51,12 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      issues: write
       pull-requests: write
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
+      releases_created: ${{ steps.release.outputs.releases_created }}
+      paths_released: ${{ steps.release.outputs.paths_released }}
       tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
       - name: Generate Ephemeral GitHub App Token (tupynambalucas-automation)
@@ -66,7 +75,7 @@ jobs:
           manifest-file: ${{ inputs.manifest-file }}
 
       - name: Clean Up Auxiliary Release Notes Branch
-        if: ${{ inputs.cleanup-release-notes-branch && steps.release.outputs.release_created == 'true' }}
+        if: ${{ inputs.cleanup-release-notes-branch && (steps.release.outputs.releases_created == 'true' || steps.release.outputs.release_created == 'true') }}
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           TARGET_BRANCH: release-please--branches--${{ inputs.default-branch }}--release-notes
