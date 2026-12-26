@@ -13,7 +13,7 @@ node ../agent-mesh/plugins/packages/atelier/skills/router-architect/scripts/audi
 
 | Layer | Structural Unit | Context Router / Target | Documentation | Responsibility |
 | :---: | :--- | :--- | :--- | :--- |
-| **1** | **Repository Root (`.`)** | [`AGENTS.md`](./AGENTS.md) | [`README.md`](./README.md) | Community health defaults (`CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, `LICENSE`). |
+| **1** | **Repository Root (`.`)** | [`AGENTS.md`](./AGENTS.md) | [`README.md`](./README.md) | Root community health defaults (`ACCESSIBILITY.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `GOVERNANCE.md`, `SECURITY.md`, `SUPPORT.md`, `PULL_REQUEST_TEMPLATE/`, `LICENSE`). |
 | **2** | **Public Org Profile (`profile/`)** | [`profile/AGENTS.md`](./profile/AGENTS.md) | [`profile/README.md`](./profile/README.md) | Public landing page rendered on `github.com/tupynambalucas-dev` + SVG brand assets. |
 | **CI** | **Reusable Workflows (`.github/workflows/`)** | [`.github/workflows/`](./.github/workflows/) | [`README.md`](./README.md) | Organization-wide `workflow_call` pipelines (Release Please, git-cliff, AGENTS audit). |
 | **Tpl** | **Starter Workflows (`workflow-templates/`)** | [`workflow-templates/`](./workflow-templates/) | [`README.md`](./README.md) | Repository onboarding workflow templates and `.properties.json` descriptors. |
@@ -22,7 +22,7 @@ node ../agent-mesh/plugins/packages/atelier/skills/router-architect/scripts/audi
 ## Operational Guardrails
 
 - **SHA Pinning & Least Privilege**: Every workflow in `.github/workflows/` and `workflow-templates/` MUST pin third-party actions to full 40-char commit SHAs and declare explicit minimal `permissions:`.
-- **Org Defaults Impact**: Changes to root `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`, `.github/PULL_REQUEST_TEMPLATE.md`, and `.github/PULL_REQUEST_TEMPLATE/*.md` propagate automatically to all public and private `tupynambalucas-dev` repositories lacking local overrides. Keep `.github/workflows/` inside `.github/` (GitHub requirement) and self-protect `/.github/CODEOWNERS`.
+- **Org Defaults Impact & Strict Placement**: Keep root-eligible defaults (`ACCESSIBILITY.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `GOVERNANCE.md`, `SECURITY.md`, `SUPPORT.md`, `PULL_REQUEST_TEMPLATE/*.md`, `workflow-templates/`, `profile/`) at repository root. Keep ONLY GitHub-mandated hidden assets inside `.github/` (`workflows/`, `ISSUE_TEMPLATE/`, `DISCUSSION_TEMPLATE/`, `VULNERABILITY_REPORT.yml`, `CODEOWNERS`, `dependabot.yml`, `release.yml`). Never move `ISSUE_TEMPLATE/` or `workflows/` to root.
 
 ## Required Skills
 

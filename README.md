@@ -17,12 +17,15 @@ GitHub treats the `.github` repository as a specialized administrative repositor
 │   ├── AGENTS.md          # Bounded context router for .agents/
 │   ├── README.md          # Subsystem overview for .agents/
 │   └── hooks.json         # Antigravity PreToolUse safety gate definitions
-├── .github/               # Organization-wide intake templates, reusable workflows, and code ownership
-│   ├── ISSUE_TEMPLATE/    # Default YAML Issue Forms (bug_report.yml, feature_request.yml, config.yml)
-│   ├── PULL_REQUEST_TEMPLATE/ # Specialized PR templates (feature.md, bugfix.md, governance.md, release.md)
+├── .github/               # Strictly GitHub-mandated hidden governance & CI assets
+│   ├── DISCUSSION_TEMPLATE/ # Org-wide YAML Discussion Category Forms (ideas.yml, q-and-a.yml)
+│   ├── ISSUE_TEMPLATE/    # Org-wide YAML Issue Forms (bug_report.yml, feature_request.yml, config.yml)
 │   ├── workflows/         # Reusable organization GitHub Actions workflows (workflow_call)
 │   ├── CODEOWNERS         # Self-protected repository code ownership assignments
-│   └── PULL_REQUEST_TEMPLATE.md # Organization-wide default Pull Request checklist
+│   ├── VULNERABILITY_REPORT.yml # Org-wide Private Vulnerability Reporting YAML form
+│   ├── dependabot.yml     # Weekly grouped GitHub Actions updates
+│   └── release.yml        # Automated release notes categories
+├── PULL_REQUEST_TEMPLATE/ # Org-wide multi-template PR directory (feature.md, bugfix.md, governance.md, release.md)
 ├── .vscode/               # Shared IDE settings, tasks, and workspace extension recommendations
 │   ├── README.md          # Workstation IDE configuration documentation
 │   ├── extensions.json    # Recommended workspace extensions
@@ -37,9 +40,11 @@ GitHub treats the `.github` repository as a specialized administrative repositor
 ├── templates/             # Exportable developer workstation templates
 │   ├── profiles/          # VS Code / Antigravity IDE .code-profile bundles
 │   └── README.md          # Workstation template import guide
+├── ACCESSIBILITY.md       # Organization-wide WCAG 2.2 AA accessibility conformance statement
 ├── AGENTS.md              # Sovereign Layer-1 AI agent context router
 ├── CODE_OF_CONDUCT.md     # Organization-wide Contributor Covenant v2.1 code of conduct
 ├── CONTRIBUTING.md        # GitHub Flow workflow, SSH commit signing, and PR standards
+├── GOVERNANCE.md          # Organization roles, ADR/SDD decision model, and SoD matrix
 ├── LICENSE                # Apache License 2.0 governing repository assets
 ├── README.md              # Primary repository documentation
 ├── SECURITY.md            # Vulnerability disclosure policy, supported versions, and SLAs
@@ -61,7 +66,10 @@ GitHub treats the `.github` repository as a specialized administrative repositor
 | **Contribution Guide** | *(inherits root)* | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Branch naming conventions, mandatory SSH commit signing, and pull request gates. |
 | **Security Policy** | *(inherits root)* | [`SECURITY.md`](./SECURITY.md) | Supported ecosystem versions, private disclosure channels, and remediation SLAs. |
 | **Support Directory** | *(inherits root)* | [`SUPPORT.md`](./SUPPORT.md) | Official documentation portal links, GitHub Discussions, and commercial inquiries. |
-| **Intake Templates** | *(inherits root)* | [`.github/PULL_REQUEST_TEMPLATE.md`](./.github/PULL_REQUEST_TEMPLATE.md) | Default Pull Request checklist and structured YAML Issue Forms (`.github/ISSUE_TEMPLATE/`). |
+| **Accessibility Statement** | *(inherits root)* | [`ACCESSIBILITY.md`](./ACCESSIBILITY.md) | Organization-wide WCAG 2.2 AA accessibility goals and barrier reporting. |
+| **Governance Model** | *(inherits root)* | [`GOVERNANCE.md`](./GOVERNANCE.md) | Organizational teams, ADR/SDD decision process, and Machine Identity SoD. |
+| **Multi-Template PRs** | *(inherits root)* | [`PULL_REQUEST_TEMPLATE/`](./PULL_REQUEST_TEMPLATE/feature.md) | Specialized PR templates (`feature.md`, `bugfix.md`, `governance.md`, `release.md`) selectable via `?quick_pull=1&template=` or `gh pr create --template`. |
+| **Intake & Security Forms** | *(inherits root)* | [`.github/VULNERABILITY_REPORT.yml`](./.github/VULNERABILITY_REPORT.yml) | Org-wide YAML Issue Forms (`.github/ISSUE_TEMPLATE/`), Discussion Forms (`.github/DISCUSSION_TEMPLATE/`), and Private Vulnerability Form. |
 | **License** | *(inherits root)* | [`LICENSE`](./LICENSE) | Apache License 2.0 (`Copyright (c) 2026 tupynambalucas.dev`). |
 
 ---
