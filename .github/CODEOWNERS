@@ -1,6 +1,16 @@
 # Code Ownership for tupynambalucas-dev/.github
 * @tupynambalucas-dev/core-maintainers
 
-# Organization workflows and templates
+# Self-protect CODEOWNERS and all organization-wide workflows/templates
+/.github/CODEOWNERS @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects
 /.github/ @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects
 /workflow-templates/ @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects
+/profile/ @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects
+
+# Organization-wide default community health & governance files (root)
+/ACCESSIBILITY.md @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects
+/CODE_OF_CONDUCT.md @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects
+/CONTRIBUTING.md @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects
+/GOVERNANCE.md @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects
+/SECURITY.md @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/security-managers
+/SUPPORT.md @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects

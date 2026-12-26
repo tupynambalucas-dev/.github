@@ -1,0 +1,20 @@
+title: "[Question]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask a technical question about `tupynambalucas-dev` repositories, tooling, or documentation.
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: Clearly state what you are trying to accomplish or understand.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context & What You Already Tried
+      description: Include relevant commands, versions, logs, or docs links you already checked (redact any secrets).
+    validations:
+      required: false
