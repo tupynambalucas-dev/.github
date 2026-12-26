@@ -1,8 +1,5 @@
 <context-hierarchy>
   <parent src="../AGENTS.md" type="global-rules" />
-  <system-instruction>
-    AGENT: You are operating in the profile bounded context (.github/profile). If you have not read "../AGENTS.md" in this session, stop now and read it before proceeding. Global and repository constraints are mandatory.
-  </system-instruction>
 </context-hierarchy>
 
 # Organization Public Profile Agent Context Router (`.github/profile`)
@@ -15,19 +12,28 @@ Layer-2 context router governing the public GitHub Organization profile (`https:
 node ../../agent-mesh/plugins/packages/atelier/skills/router-architect/scripts/audit-agents.cjs --repo .. --strict
 ```
 
-## Navigation & Assets
+## Architectural Boundaries & Ubiquitous Language
+
+- **Public Display Surface**: [`README.md`](./README.md) is rendered verbatim by GitHub on the `@tupynambalucas-dev` public overview page; it is NOT an internal package README and MUST preserve its executive landing layout.
+- **Brand Asset Isolation**: Official light/dark horizontal wordmarks and monochrome/accent isotypes reside under [`assets/`](./assets/).
+
+## Navigation Table
 
 | Structural Unit | Path | Responsibility |
 | :--- | :--- | :--- |
-| **Public Landing Page** | [`README.md`](./README.md) | Rendered verbatim by GitHub on `@tupynambalucas-dev` overview page. |
+| **Public Landing Page** | [`README.md`](./README.md) | Rendered verbatim by GitHub on `@tupynambalucas-dev` public overview page. |
 | **Brand SVG Assets** | [`assets/`](./assets/) | Official light/dark horizontal wordmarks and monochrome/accent isotype SVGs. |
 
-## Operational & Visual Guardrails
+## Operational & Security Guardrails
 
-- **Public Landing Page Integrity**: `profile/README.md` is NOT an internal package README; preserve its executive overview, architecture diagram, and technology stack layout.
 - **Dual-Theme Rendering**: Embedded logos in [`README.md`](./README.md) MUST use HTML5 `<picture>` with `(prefers-color-scheme: dark)` and `(prefers-color-scheme: light)` media queries and relative `./assets/` paths.
-- **Executive Register**: Maintain an authoritative, objective engineering register free of unverified claims.
+- **Executive Register**: Maintain an authoritative, objective engineering register free of emojis and unverified claims.
+- **Public Hygiene**: Never reference internal-only URLs, private cluster hosts, or credentials.
+
+## Architectural Plans & Dual-Storage Matrix
+
+- Plans affecting the public organization profile reside in `../.agents/plans/{pending,backlog,completed,superseded}/<slug>/` (mirrored in `<appDataDir>/brain/<conversation-id>/<slug>/`).
 
 ## Required Skills
 
-- `readme-architect`, `router-architect`.
+- `readme-architect`, `readme-auditor`, `router-architect`.
