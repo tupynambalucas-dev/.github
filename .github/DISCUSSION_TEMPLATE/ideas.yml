@@ -1,0 +1,27 @@
+title: "[Idea]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share an architectural proposal, workflow enhancement, or product idea for `tupynambalucas-dev`.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What limitation, friction, or opportunity does this idea address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the desired design, behavior, or trade-offs.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered (Optional)
+      description: List any alternative approaches you considered.
+    validations:
+      required: false
