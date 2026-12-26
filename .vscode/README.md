@@ -39,4 +39,4 @@ When opening `.github` as a standalone workspace, these configurations enforce c
 ## 4. Navigation
 
 - [Repository Root README](../README.md)
-- [Workstation Profile Templates (`templates/`)](../templates/README.md)
+- [Organization Agent Context](../AGENTS.md)
