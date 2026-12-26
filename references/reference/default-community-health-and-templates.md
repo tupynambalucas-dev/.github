@@ -27,7 +27,7 @@ GitHub supports automatic organization-wide inheritance exclusively for the file
 | **`FUNDING.yml`** | Strictly `.github/FUNDING.yml` | Renders the **Sponsor** button on repositories where sponsorship display is enabled. |
 | **`VULNERABILITY_REPORT.yml` / `.yaml`** | Strictly `.github/VULNERABILITY_REPORT.yml` (or `.yaml`) | Customizes structured intake fields when researchers submit private advisories via GitHub Private Vulnerability Reporting. |
 | **Issue Templates & Issue Forms** | Strictly `.github/ISSUE_TEMPLATE/*.md`, `*.yml`, and `config.yml` | Populates the "New Issue" template chooser across repositories lacking a local `.github/ISSUE_TEMPLATE` directory. |
-| **Pull Request Templates** | `.github/`, `/`, or `docs/` (`PULL_REQUEST_TEMPLATE.md` / `.txt` or `PULL_REQUEST_TEMPLATE/*.md`) | Pre-populates the Pull Request description body when opening a PR. |
+| **Pull Request Templates** | `.github/`, `/`, or `docs/` (`PULL_REQUEST_TEMPLATE.md` + `PULL_REQUEST_TEMPLATE/*.md`) | Pre-populates the default PR body and enables specialized templates via `?quick_pull=1&template=<file>.md` or `gh pr create --template <file>.md`. |
 | **Discussion Category Forms** | Strictly `.github/DISCUSSION_TEMPLATE/<category-slug>.yml` | Renders structured YAML web forms when opening discussions in matching category slugs (excludes Polls). |
 
 ---
@@ -69,7 +69,15 @@ If Stage 1 finds no local file for that type, GitHub queries `<org>/.github` usi
 - **Template Chooser (`config.yml`)**: Placed at `.github/ISSUE_TEMPLATE/config.yml`, supports `blank_issues_enabled: false` and `contact_links` redirecting users to external portals (e.g., `https://docs.tupynambalucas.dev` or security advisories).
 - **Label Caveat**: If an issue template in `<org>/.github` specifies automatic `labels:`, those exact label names **must exist** in each downstream repository where the issue is opened, otherwise label assignment is skipped.
 
-### B. Git Tree & Clone Isolation
+### C. Multiple Pull Request Templates & Query Parameters
+
+- `<org>/.github/.github/PULL_REQUEST_TEMPLATE.md` provides the default auto-filled PR checklist for every repository lacking a local override.
+- `<org>/.github/.github/PULL_REQUEST_TEMPLATE/` hosts specialized templates (`feature.md`, `bugfix.md`, `governance.md`, `release.md`) selectable across any organization repository via:
+  - **Web Compare URL**: `https://github.com/tupynambalucas-dev/<repo>/compare/main...<branch>?quick_pull=1&template=feature.md`
+  - **GitHub CLI**: `gh pr create --template feature.md` (or PowerShell single-quoted here-string `@' ... '@ | gh pr create --body-file -`).
+- **`.github-private` Non-Inheritance Boundary**: Only the **public** `<org>/.github` repository broadcasts community health defaults (covering both public and private repositories). `.github-private` hosts strictly member-only `profile/README.md`, org custom `agents/`, `copilot/managed-settings.json`, and bespoke internal issue forms — it MUST NOT duplicate root `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, or `PULL_REQUEST_TEMPLATE.md`.
+
+### D. Git Tree & Clone Isolation
 
 Inherited files from `<org>/.github` are resolved virtually by GitHub's web and API presentation layers:
 

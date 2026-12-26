@@ -22,7 +22,7 @@ node ../agent-mesh/plugins/packages/atelier/skills/router-architect/scripts/audi
 ## Operational Guardrails
 
 - **SHA Pinning & Least Privilege**: Every workflow in `.github/workflows/` and `workflow-templates/` MUST pin third-party actions to full 40-char commit SHAs and declare explicit minimal `permissions:`.
-- **Org Defaults Impact**: Changes to root `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, and `.github/PULL_REQUEST_TEMPLATE.md` propagate automatically to all `tupynambalucas-dev` repositories lacking local overrides.
+- **Org Defaults Impact**: Changes to root `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`, `.github/PULL_REQUEST_TEMPLATE.md`, and `.github/PULL_REQUEST_TEMPLATE/*.md` propagate automatically to all public and private `tupynambalucas-dev` repositories lacking local overrides. Keep `.github/workflows/` inside `.github/` (GitHub requirement) and self-protect `/.github/CODEOWNERS`.
 
 ## Required Skills
 

@@ -17,9 +17,11 @@ GitHub treats the `.github` repository as a specialized administrative repositor
 │   ├── AGENTS.md          # Bounded context router for .agents/
 │   ├── README.md          # Subsystem overview for .agents/
 │   └── hooks.json         # Antigravity PreToolUse safety gate definitions
-├── .github/               # Organization-wide intake templates and code ownership
+├── .github/               # Organization-wide intake templates, reusable workflows, and code ownership
 │   ├── ISSUE_TEMPLATE/    # Default YAML Issue Forms (bug_report.yml, feature_request.yml, config.yml)
-│   ├── CODEOWNERS         # Repository code ownership assignments
+│   ├── PULL_REQUEST_TEMPLATE/ # Specialized PR templates (feature.md, bugfix.md, governance.md, release.md)
+│   ├── workflows/         # Reusable organization GitHub Actions workflows (workflow_call)
+│   ├── CODEOWNERS         # Self-protected repository code ownership assignments
 │   └── PULL_REQUEST_TEMPLATE.md # Organization-wide default Pull Request checklist
 ├── .vscode/               # Shared IDE settings, tasks, and workspace extension recommendations
 │   ├── README.md          # Workstation IDE configuration documentation
@@ -91,7 +93,7 @@ Files placed at the root of this repository act as organization-wide defaults on
 | **Enterprise Agent Mesh** | [`tupynambalucas-dev/agent-mesh`](https://github.com/tupynambalucas-dev/agent-mesh) | Domain plugins, modular AI skills, active rules, and shared MCP servers. |
 | **Core Platform Monorepo** | [`tupynambalucas-dev/platform`](https://github.com/tupynambalucas-dev/platform) | Corporate web/API services, Cortex AI gateway, internal hub, and Kubernetes GitOps manifests. |
 | **Documentation Hub** | [`tupynambalucas-dev/docs`](https://github.com/tupynambalucas-dev/docs) | Sovereign Docusaurus v3 documentation portal ([docs.tupynambalucas.dev](https://docs.tupynambalucas.dev)). |
-| **Developer Workstation** | [`tupynambalucas-dev/workstation`](https://github.com/tupynambalucas-dev/workstation) | WSL2 custom distributions (`distros/`), `tl` / `gh tl` CLI suite, and host governance. |
+| **Foundation Monorepo** | [`tupynambalucas-dev/foundation`](https://github.com/tupynambalucas-dev/foundation) | Machine identities, Identity Portal, GCP OpenTofu IaC, WSL2 distributions, and `gh-tl`/`gh-ssh` CLIs. |
 | **Omnichannel Platform** | [`tupynambalucas-dev/omnichannel`](https://github.com/tupynambalucas-dev/omnichannel) | Commercial multi-tenant WhatsApp & Instagram messaging gateway and FSM engine. |
 | **Tessel Spatial Engine** | [`tupynambalucas-dev/tessel`](https://github.com/tupynambalucas-dev/tessel) | Hybrid spatial social ecosystem and WebGPU/Three.js interactive simulation engine. |
 
