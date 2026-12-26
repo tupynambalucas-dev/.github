@@ -71,11 +71,12 @@ If Stage 1 finds no local file for that type, GitHub queries `<org>/.github` usi
 
 ### C. Multiple Pull Request Templates & Query Parameters
 
-- `<org>/.github/PULL_REQUEST_TEMPLATE/` at repository root hosts specialized templates (`feature.md`, `bugfix.md`, `governance.md`, `release.md`) with zero single-file clutter, selectable across any organization repository via:
+- `<org>/.github/.github/PULL_REQUEST_TEMPLATE.md` auto-populates the default PR body in the GitHub web UI (since GitHub does not render a dropdown picker for `PULL_REQUEST_TEMPLATE/`).
+- `<org>/.github/.github/PULL_REQUEST_TEMPLATE/` hosts specialized templates (`feature.md`, `bugfix.md`, `governance.md`, `release.md`) cleanly grouped alongside `ISSUE_TEMPLATE/` and `DISCUSSION_TEMPLATE/`, selectable across any organization repository via:
   - **Web Compare URL**: `https://github.com/tupynambalucas-dev/<repo>/compare/main...<branch>?quick_pull=1&template=feature.md`
   - **GitHub CLI**: `gh pr create --template feature.md` (or PowerShell single-quoted here-string `@' ... '@ | gh pr create --body-file -`).
 - **Why `ISSUE_TEMPLATE/` MUST stay in `.github/ISSUE_TEMPLATE/`**: GitHub explicitly requires `.github/ISSUE_TEMPLATE/` (and `.github/DISCUSSION_TEMPLATE/`, `.github/VULNERABILITY_REPORT.yml`, `.github/workflows/`) inside the hidden `.github/` directory; placing `ISSUE_TEMPLATE/` at repository root breaks org-wide inheritance.
-- **`.github-private` Non-Inheritance Boundary**: Only the **public** `<org>/.github` repository broadcasts community health defaults (covering both public and private repositories). `.github-private` hosts strictly member-only `profile/README.md`, org custom `agents/`, `copilot/managed-settings.json`, and bespoke internal issue forms — it MUST NOT duplicate root `ACCESSIBILITY.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, or `PULL_REQUEST_TEMPLATE/`.
+- **`.github-private` Non-Inheritance Boundary**: Only the **public** `<org>/.github` repository broadcasts community health defaults (covering both public and private repositories). `.github-private` hosts strictly member-only `profile/README.md`, org custom `agents/`, `copilot/managed-settings.json`, and bespoke internal issue forms — it MUST NOT duplicate root `ACCESSIBILITY.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, or `PULL_REQUEST_TEMPLATE*`.
 
 ### D. Git Tree & Clone Isolation
 

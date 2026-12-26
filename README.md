@@ -1,6 +1,6 @@
 # Organization Public Governance & Profile (`tupynambalucas-dev/.github`)
 
-Central public governance, fallback community health standards, organization landing profile, and shared IDE workstation templates (`tupynambalucas-dev/.github`) for the `@tupynambalucas-dev` GitHub organization.
+Central public governance, fallback community health standards, organization landing profile, and reusable workflow templates (`tupynambalucas-dev/.github`) for the `@tupynambalucas-dev` GitHub organization.
 
 ---
 
@@ -17,15 +17,16 @@ GitHub treats the `.github` repository as a specialized administrative repositor
 │   ├── AGENTS.md          # Bounded context router for .agents/
 │   ├── README.md          # Subsystem overview for .agents/
 │   └── hooks.json         # Antigravity PreToolUse safety gate definitions
-├── .github/               # Strictly GitHub-mandated hidden governance & CI assets
+├── .github/               # Organization-wide templates, forms, reusable workflows, and code ownership
 │   ├── DISCUSSION_TEMPLATE/ # Org-wide YAML Discussion Category Forms (ideas.yml, q-and-a.yml)
 │   ├── ISSUE_TEMPLATE/    # Org-wide YAML Issue Forms (bug_report.yml, feature_request.yml, config.yml)
+│   ├── PULL_REQUEST_TEMPLATE/ # Specialized PR templates (feature.md, bugfix.md, governance.md, release.md)
 │   ├── workflows/         # Reusable organization GitHub Actions workflows (workflow_call)
 │   ├── CODEOWNERS         # Self-protected repository code ownership assignments
+│   ├── PULL_REQUEST_TEMPLATE.md # Default PR checklist auto-filled in the GitHub web UI
 │   ├── VULNERABILITY_REPORT.yml # Org-wide Private Vulnerability Reporting YAML form
 │   ├── dependabot.yml     # Weekly grouped GitHub Actions updates
 │   └── release.yml        # Automated release notes categories
-├── PULL_REQUEST_TEMPLATE/ # Org-wide multi-template PR directory (feature.md, bugfix.md, governance.md, release.md)
 ├── .vscode/               # Shared IDE settings, tasks, and workspace extension recommendations
 │   ├── README.md          # Workstation IDE configuration documentation
 │   ├── extensions.json    # Recommended workspace extensions
@@ -37,9 +38,7 @@ GitHub treats the `.github` repository as a specialized administrative repositor
 │   └── README.md          # Public landing page rendered at github.com/tupynambalucas-dev
 ├── references/            # Upstream GitHub governance reference (.github & .github-private)
 │   └── README.md          # Reference index and architectural specifications
-├── templates/             # Exportable developer workstation templates
-│   ├── profiles/          # VS Code / Antigravity IDE .code-profile bundles
-│   └── README.md          # Workstation template import guide
+├── workflow-templates/    # Organization starter workflow templates (.yml + .properties.json)
 ├── ACCESSIBILITY.md       # Organization-wide WCAG 2.2 AA accessibility conformance statement
 ├── AGENTS.md              # Sovereign Layer-1 AI agent context router
 ├── CODE_OF_CONDUCT.md     # Organization-wide Contributor Covenant v2.1 code of conduct
@@ -61,14 +60,13 @@ GitHub treats the `.github` repository as a specialized administrative repositor
 | **Agent Plans & Hooks** | [`.agents/AGENTS.md`](./.agents/AGENTS.md) | [`.agents/README.md`](./.agents/README.md) | Architectural master plans, corporate reference archives, lifecycle hooks, and utility scripts. |
 | **IDE Configuration** | *(inherits root)* | [`.vscode/README.md`](./.vscode/README.md) | Shared editor formatting rules, YAML/Kubernetes schemas, extensions, and local tasks. |
 | **Governance References** | *(inherits root)* | [`references/README.md`](./references/README.md) | Technical reference on `.github` vs `.github-private` profiles, community health, Actions templates, and AI governance. |
-| **Workstation Templates** | *(inherits root)* | [`templates/README.md`](./templates/README.md) | Exportable IDE profile bundle (`tupynambalucas-dev.code-profile`). |
 | **Code of Conduct** | *(inherits root)* | [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) | Contributor Covenant v2.1 behavioral standards and enforcement contacts. |
 | **Contribution Guide** | *(inherits root)* | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Branch naming conventions, mandatory SSH commit signing, and pull request gates. |
 | **Security Policy** | *(inherits root)* | [`SECURITY.md`](./SECURITY.md) | Supported ecosystem versions, private disclosure channels, and remediation SLAs. |
 | **Support Directory** | *(inherits root)* | [`SUPPORT.md`](./SUPPORT.md) | Official documentation portal links, GitHub Discussions, and commercial inquiries. |
 | **Accessibility Statement** | *(inherits root)* | [`ACCESSIBILITY.md`](./ACCESSIBILITY.md) | Organization-wide WCAG 2.2 AA accessibility goals and barrier reporting. |
 | **Governance Model** | *(inherits root)* | [`GOVERNANCE.md`](./GOVERNANCE.md) | Organizational teams, ADR/SDD decision process, and Machine Identity SoD. |
-| **Multi-Template PRs** | *(inherits root)* | [`PULL_REQUEST_TEMPLATE/`](./PULL_REQUEST_TEMPLATE/feature.md) | Specialized PR templates (`feature.md`, `bugfix.md`, `governance.md`, `release.md`) selectable via `?quick_pull=1&template=` or `gh pr create --template`. |
+| **Multi-Template PRs** | *(inherits root)* | [`.github/PULL_REQUEST_TEMPLATE.md`](./.github/PULL_REQUEST_TEMPLATE.md) | Default PR checklist plus `.github/PULL_REQUEST_TEMPLATE/{feature,bugfix,governance,release}.md` selectable via `?quick_pull=1&template=` or `gh pr create --template`. |
 | **Intake & Security Forms** | *(inherits root)* | [`.github/VULNERABILITY_REPORT.yml`](./.github/VULNERABILITY_REPORT.yml) | Org-wide YAML Issue Forms (`.github/ISSUE_TEMPLATE/`), Discussion Forms (`.github/DISCUSSION_TEMPLATE/`), and Private Vulnerability Form. |
 | **License** | *(inherits root)* | [`LICENSE`](./LICENSE) | Apache License 2.0 (`Copyright (c) 2026 tupynambalucas.dev`). |
 
@@ -115,6 +113,7 @@ Files placed at the root of this repository act as organization-wide defaults on
 4. **Zero-Emoji Invariant**: Emojis are strictly prohibited across all documentation, code comments, commit messages, and pull requests.
 5. **Secret Hygiene**: Never commit plaintext tokens; all credentials resolve via Infisical or environment variables.
 6. **AI Agent Context**: Autonomous agents operating in this repository MUST read [AGENTS.md](./AGENTS.md) before modifying files.
+7. **External Fork Hygiene**: External contributors proposing changes to this repository should rename their fork (away from `.github`) so it does not inadvertently override community health defaults on their personal GitHub account.
 
 ---
 

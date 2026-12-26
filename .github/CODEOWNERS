@@ -4,7 +4,6 @@
 # Self-protect CODEOWNERS and all organization-wide workflows/templates
 /.github/CODEOWNERS @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects
 /.github/ @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects
-/PULL_REQUEST_TEMPLATE/ @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects
 /workflow-templates/ @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects
 /profile/ @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects
 
