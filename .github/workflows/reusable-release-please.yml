@@ -63,7 +63,7 @@ jobs:
         id: app-token
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
-          app-id: ${{ secrets.AUTOMATION_APP_ID || secrets.CI_BOT_APP_ID }}
+          client-id: ${{ secrets.AUTOMATION_APP_CLIENT_ID || secrets.AUTOMATION_APP_ID || secrets.CI_BOT_APP_ID }}
           private-key: ${{ secrets.AUTOMATION_APP_PRIVATE_KEY || secrets.CI_BOT_APP_PRIVATE_KEY || secrets.CI_BOT_PRIVATE_KEY }}
 
       - name: Run Release Please (Manifest Mode)
@@ -75,7 +75,7 @@ jobs:
           manifest-file: ${{ inputs.manifest-file }}
 
       - name: Clean Up Auxiliary Release Notes Branch
-        if: ${{ inputs.cleanup-release-notes-branch && (steps.release.outputs.releases_created == 'true' || steps.release.outputs.release_created == 'true') }}
+        if: ${{ inputs.cleanup-release-notes-branch }}
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           TARGET_BRANCH: release-please--branches--${{ inputs.default-branch }}--release-notes
